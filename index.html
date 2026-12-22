@@ -471,15 +471,13 @@ function render(){
   $("hb2").href = "#tabla"; $("hb2").textContent = "Ver la tabla";
 
   /* Tabla: solo los 10 primeros */
-  const conCoronas = JUGADORES.some(j => j.cf !== undefined || j.cc !== undefined);
-  const tabla = JUGADORES.map(j => ({...j, cf: j.cf ?? 0, cc: j.cc ?? 0, p: j.v*CONFIG.puntos.victoria + j.d*CONFIG.puntos.derrota}))
-    .sort((a,b) => b.p - a.p || (b.cf - b.cc) - (a.cf - a.cc) || b.cf - a.cf || b.v - a.v);
-  $("thc").hidden = !conCoronas;
+  const tabla = JUGADORES.map(j => ({...j, p: j.v*CONFIG.puntos.victoria + j.d*CONFIG.puntos.derrota}))
+    .sort((a,b) => b.p - a.p || b.v - a.v);
   const top = tabla.slice(0, 10);
   $("weekLabel").textContent = `${G.nombre} · ${CONFIG.semana}. Se ordena por puntos.`;
-  $("pointsRule").textContent = `Se muestran los 10 primeros jugadores. Cada victoria suma ${CONFIG.puntos.victoria} puntos y cada derrota suma ${CONFIG.puntos.derrota}.${conCoronas ? " Desempate: diferencia de coronas (a favor menos en contra)." : ""}`;
-  $("tbody").innerHTML = top.length ? top.map((j,i) => `<tr><td class="n pos">${i+1}</td><td>${esc(j.nombre)}</td><td>${esc(j.tag)}</td><td class="n w">${j.v}</td><td class="n l">${j.d}</td>${conCoronas ? `<td class="n">${j.cf}:${j.cc}</td>` : ""}<td class="n pts">${j.p}</td></tr>`).join("")
-    : `<tr><td colspan="7" style="color:var(--mut)">Aún no hay jugadores en la tabla.</td></tr>`;
+  $("pointsRule").textContent = `Se muestran los 10 primeros jugadores. Cada victoria suma ${CONFIG.puntos.victoria} puntos y cada derrota suma ${CONFIG.puntos.derrota}.`;
+  $("tbody").innerHTML = top.length ? top.map((j,i) => `<tr><td class="n pos">${i+1}</td><td>${esc(j.nombre)}</td><td>${esc(j.tag)}</td><td class="n w">${j.v}</td><td class="n l">${j.d}</td><td class="n pts">${j.p}</td></tr>`).join("")
+    : `<tr><td colspan="6" style="color:var(--mut)">Aún no hay jugadores en la tabla.</td></tr>`;
 
   $("stats").innerHTML = statBoxes([
     [JUGADORES.length, "jugadores registrados"],
