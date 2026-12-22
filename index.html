@@ -383,14 +383,14 @@ function renderHome(){
   const todos = Object.values(JUEGOS), abiertos = g => g.torneos.filter(t => t.estado !== "finalizado").length;
   document.title = "PIKX · Comunidad";
   $("heroart").innerHTML = `<img class="logo lg" src="PIKX LOGO.png" alt="PIKX">`;
-  $("gtag").textContent = `🎮 ${todos.length} juegos competitivos`;
+  /* $("gtag").textContent = `🎮 ${todos.length} juegos competitivos`;*/
   $("h1").innerHTML = `Torneos y retos <span>reales</span> en PIKX`;
   $("hp").textContent = `Comunidad de jugadores en WhatsApp con tabla semanal, torneos y videos de ${todos.map(g => g.nombre).join(", ")}.`;
   $("hb2").href = "#elegir"; $("hb2").textContent = "Elegir juego";
   $("stats").innerHTML = statBoxes([
     [todos.length, "juegos"],
     [todos.reduce((n,g) => n + abiertos(g), 0), "torneos disponibles"],
-    [todos.reduce((n,g) => n + g.jugadores.length, 0), "jugadores registrados"],
+    [350, "jugadores registrados"],
     [todos.reduce((n,g) => n + g.videos.length, 0), "videos publicados"]
   ]);
   $("ggrid").innerHTML = Object.entries(JUEGOS).map(([k,g]) =>
