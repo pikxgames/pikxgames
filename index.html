@@ -211,6 +211,7 @@ nav>a.on,.dd-btn.cur{color:#fff;box-shadow:inset 0 -2px var(--cy)}
 .btn.live::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;margin-right:8px;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.btn.live::before{animation:none}}
+#gtag{display:none}
 </style>
 </head>
 <body>
@@ -311,7 +312,7 @@ const JUEGOS = {
     /* REGISTRO DE JUGADORES CR */
     jugadores: [
     { nombre:"Jugador1", tag:"#ABC123", v:0, d:0 },
-    { nombre:"Jugador2",  tag:"#XYZ789", v:0, d:0 },
+    { nombre:"Jugador2", tag:"#XYZ789", v:0, d:0 },
     { nombre:"Jugador3", tag:"#ABC123", v:0, d:0 },
     { nombre:"Jugador4", tag:"#ABC123", v:0, d:0 },
     { nombre:"Jugador5", tag:"#ABC123", v:0, d:0 },
@@ -324,15 +325,15 @@ const JUEGOS = {
     ], 
     videos: ["https://www.tiktok.com/@pikx_games/video/7689544703502535944"],
     torneos: [
-      T({ nombre:"Copa PIKX semanal", imagen:"banner 1.png", fecha:"Domingo 27 dic · 8:00 p. m.", formato:"Torneo de 1 hora", personaje:"PROXIMAMENTE", c1:"#8b4dff", c2:"#2a1070", cupos:100, inscritos:21, entrada:"Participar",
+      T({ nombre:"Copa PIKX semanal", imagen:"banner 1.png", estado:"abierto", fecha:"Domingo 27 dic · 8:00 p. m.", formato:"Torneo de 1 hora", personaje:"PROXIMAMENTE", c1:"#8b4dff", c2:"#2a1070", cupos:100, inscritos:21, entrada:"Participar",
         descripcion:"El torneo semanal por coronas acumuladas. Torneo de 1 hora en vivo narrada en el canal de tiktok.",
         premios:["1° puesto: 25 soles"],
         reglas:["Mazo libre, sin cambios entre batallas.","Cada duelo se juega en partida amistosa.","Captura o replay obligatorio para confirmar.","Tolerancia de 10 minutos por partido."] }),
-      T({ nombre:"Desafío triple elixir", imagen:"banner 2.png", fecha:"Domingo 18 oct · 7:00 p. m.", formato:"Todos contra todos · mejor de 1", c1:"#ff8a3d", c2:"#8a1d12", cupos:20, inscritos:0, entrada:"$3",
+      T({ nombre:"Desafío triple elixir", imagen:"banner 2.png", estado:"abierto", fecha:"Domingo 18 oct · 7:00 p. m.", formato:"Todos contra todos · mejor de 1", personaje:"PROXIMAMENTE", c1:"#ff8a3d", c2:"#8a1d12", cupos:20, inscritos:0, entrada:"$3",
         descripcion:"Partidas rápidas con elixir triple. Gana quien sume más victorias al final de la jornada.",
         premios:["1.er puesto: 70 % del pozo","2.º puesto: 30 % del pozo"],
         reglas:["Se juega en modo Triple elixir.","Un solo mazo por jugador durante todo el torneo.","Desempate por duelo directo."] }),
-      T({ nombre:"Copa PIKX anterior", imagen:"banner 3.png", fecha:"Sábado 10 oct", formato:"Eliminación directa · 16 jugadores", estado:"finalizado", c1:"#ffd45a", c2:"#7a5200", inscritos:16,
+      T({ nombre:"Copa PIKX anterior", imagen:"banner 3.png", estado:"abierto", fecha:"Sábado 10 oct", formato:"Eliminación directa · 16 jugadores", personaje:"PROXIMAMENTE", estado:"finalizado", c1:"#ffd45a", c2:"#7a5200", inscritos:16,
         descripcion:"Edición pasada. El campeón fue Jugador Uno, que venció en la final por 2 a 1.",
         premios:["Campeón: Jugador Uno","Subcampeón: Jugador Tres"], reglas:["Torneo cerrado. Resultados confirmados."] })
     ] },
@@ -340,7 +341,7 @@ const JUEGOS = {
     tema:{ g1:"#04301c", g2:"#0a5a2e", g3:"#0b3b6b", ga:"#7dff4a33", gb:"#00bfff33", gold:"#b6ff3d" },
     jugadores: [
      { nombre:"Jugador1", tag:"#ABC123", v:0, d:0 },
-     { nombre:"Jugador2",  tag:"#XYZ789", v:0, d:0 },
+     { nombre:"Jugador2", tag:"#XYZ789", v:0, d:0 },
      { nombre:"Jugador3", tag:"#ABC123", v:0, d:0 },
      { nombre:"Jugador4", tag:"#ABC123", v:0, d:0 },
      { nombre:"Jugador5", tag:"#ABC123", v:0, d:0 },
@@ -353,14 +354,14 @@ const JUEGOS = {
     ], 
     videos: [],
     torneos: [
-      T({ nombre:"Copa Delanteros", imagen:"img/fc-copa-delanteros.jpg", fecha:"Sábado 17 oct · 9:00 p. m.", formato:"Eliminación directa · partido único", emoji:"⚽", personaje:"Delantero", c1:"#2fd16a", c2:"#064a22",
+      T({ nombre:"Copa Delanteros", imagen:"img/fc-copa-delanteros.jpg", estado:"abierto", fecha:"Sábado 17 oct · 9:00 p. m.", formato:"Eliminación directa · partido único", emoji:"⚽", personaje:"Delantero", c1:"#2fd16a", c2:"#064a22",
         descripcion:"Duelos 1 contra 1 en Versus. Plantilla libre." })
     ] },
   bs: { nombre:"Brawl Stars", icono:"brawl logo.webp", logo:"brawl logo.webp", desc:"Torneos por equipos y Showdown.",
     tema:{ g1:"#2a0e5e", g2:"#5a1a9c", g3:"#0d2a7a", ga:"#ffd21f33", gb:"#ff3fd433", gold:"#ffd21f" },
     jugadores: [
      { nombre:"Jugador1", tag:"#ABC123", v:0, d:0 },
-     { nombre:"Jugador2",  tag:"#XYZ789", v:0, d:0 },
+     { nombre:"Jugador2", tag:"#XYZ789", v:0, d:0 },
      { nombre:"Jugador3", tag:"#ABC123", v:0, d:0 },
      { nombre:"Jugador4", tag:"#ABC123", v:0, d:0 },
      { nombre:"Jugador5", tag:"#ABC123", v:0, d:0 },
@@ -373,14 +374,14 @@ const JUEGOS = {
     ], 
     videos: [],
     torneos: [
-      T({ nombre:"Torneo Showdown", imagen:"img/bs-showdown.jpg", fecha:"Domingo 18 oct · 6:00 p. m.", formato:"Equipos de 3 · Gemas", emoji:"💥", personaje:"Brawler", c1:"#ffd21f", c2:"#7a2a00", cupos:12, inscritos:9,
+      T({ nombre:"Torneo Showdown", imagen:"img/bs-showdown.jpg", estado:"abierto", fecha:"Domingo 18 oct · 6:00 p. m.", formato:"Equipos de 3 · Gemas", emoji:"💥", personaje:"Brawler", c1:"#ffd21f", c2:"#7a2a00", cupos:12, inscritos:9,
         descripcion:"Torneo por equipos de 3 jugadores en el modo Atrapagemas." })
     ] },
   pool: { nombre:"8 Ball Pool", icono:"billar logo.jpg", logo:"billar logo.jpg", desc:"Llaves de billar 1 contra 1.",
     tema:{ g1:"#052b33", g2:"#07505c", g3:"#0a2f55", ga:"#35f2c244", gb:"#ffe27a22", gold:"#ffe27a" },
     jugadores: [
      { nombre:"Jugador1", tag:"#ABC123", v:0, d:0 },
-     { nombre:"Jugador2",  tag:"#XYZ789", v:0, d:0 },
+     { nombre:"Jugador2", tag:"#XYZ789", v:0, d:0 },
      { nombre:"Jugador3", tag:"#ABC123", v:0, d:0 },
      { nombre:"Jugador4", tag:"#ABC123", v:0, d:0 },
      { nombre:"Jugador5", tag:"#ABC123", v:0, d:0 },
@@ -393,7 +394,7 @@ const JUEGOS = {
     ], 
     videos: [],
     torneos: [
-      T({ nombre:"Copa Bola 8", imagen:"img/pool-copa-bola-8.jpg", fecha:"Viernes 16 oct · 8:00 p. m.", formato:"Eliminación directa · mejor de 3", emoji:"🎱", personaje:"Bola 8", c1:"#22c9b3", c2:"#06323a", cupos:32, inscritos:20,
+      T({ nombre:"Copa Bola 8", imagen:"img/pool-copa-bola-8.jpg", estado:"abierto", fecha:"Viernes 16 oct · 8:00 p. m.", formato:"Eliminación directa · mejor de 3", emoji:"🎱", personaje:"Bola 8", c1:"#22c9b3", c2:"#06323a", cupos:32, inscritos:20,
         descripcion:"Mesa libre, sin límite de monedas. Se juega por llaves." })
     ] }
 };
