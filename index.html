@@ -390,7 +390,7 @@ function renderHome(){
   $("stats").innerHTML = statBoxes([
     [todos.length, "juegos"],
     [todos.reduce((n,g) => n + abiertos(g), 0), "torneos disponibles"],
-    [350, "jugadores registrados"],
+    [412, "jugadores registrados"],
     [todos.reduce((n,g) => n + g.videos.length, 0), "videos publicados"]
   ]);
   $("ggrid").innerHTML = Object.entries(JUEGOS).map(([k,g]) =>
