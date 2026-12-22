@@ -259,7 +259,7 @@ nav>a.on,.dd-btn.cur{color:#fff;box-shadow:inset 0 -2px var(--cy)}
   <h2>Tabla semanal · Top 10</h2>
   <p class="sub" id="weekLabel"></p>
   <div class="wrap"><table>
-    <thead><tr><th class="n">Pos.</th><th>Jugador</th><th>Tag / ID</th><th class="n">Victorias</th><th class="n">Derrotas</th><th class="n">Puntos</th></tr></thead>
+    <thead><tr><th class="n">Pos.</th><th>Jugador</th><th>Tag / ID</th><th class="n">Victorias</th><th class="n">Derrotas</th><th class="n" id="thc">Coronas</th><th class="n">Puntos</th></tr></thead>
     <tbody id="tbody"></tbody>
   </table></div>
   <p class="sub" style="margin-top:10px;font-size:14px" id="pointsRule"></p>
@@ -311,17 +311,17 @@ const JUEGOS = {
     tema:{ g1:"#0b2166", g2:"#14307f", g3:"#2a1272", ga:"#ff3fd440", gb:"#00bfff44", gold:"#ffc83d" },
     /* REGISTRO DE JUGADORES CR */
     jugadores: [
-    { nombre:"Jugador1", tag:"#PX0001", v:0, d:0 },
-    { nombre:"Jugador2", tag:"#PX0002", v:0, d:0 },
-    { nombre:"Jugador3", tag:"#PX0003", v:0, d:0 },
-    { nombre:"Jugador4", tag:"#PX0004", v:0, d:0 },
-    { nombre:"Jugador5", tag:"#PX0005", v:0, d:0 },
-    { nombre:"Jugador6", tag:"#PX0006", v:0, d:0 },
-    { nombre:"Jugador7", tag:"#PX0007", v:0, d:0 },
-    { nombre:"Jugador8", tag:"#PX0008", v:0, d:0 },
-    { nombre:"Jugador9", tag:"#PX0009", v:0, d:0 },
-    { nombre:"Jugador10", tag:"#PX0010", v:0, d:0 },
-    { nombre:"Jugador11", tag:"#PX0011", v:1, d:0 },
+    { nombre:"Jugador1", tag:"#PX0001", v:0, d:0, cf:0, cc:0 }
+    { nombre:"Jugador2", tag:"#PX0002", v:0, d:0, cf:0, cc:0 },
+    { nombre:"Jugador3", tag:"#PX0003", v:0, d:0, cf:0, cc:0 },
+    { nombre:"Jugador4", tag:"#PX0004", v:0, d:0, cf:0, cc:0 },
+    { nombre:"Jugador5", tag:"#PX0005", v:0, d:0, cf:0, cc:0 },
+    { nombre:"Jugador6", tag:"#PX0006", v:0, d:0, cf:0, cc:0 },
+    { nombre:"Jugador7", tag:"#PX0007", v:0, d:0, cf:0, cc:0 },
+    { nombre:"Jugador8", tag:"#PX0008", v:0, d:0, cf:0, cc:0 },
+    { nombre:"Jugador9", tag:"#PX0009", v:0, d:0, cf:0, cc:0 },
+    { nombre:"Jugador10", tag:"#PX0010", v:0, d:0, cf:0, cc:0 },
+    { nombre:"Jugador11", tag:"#PX0011", v:0, d:0, cf:0, cc:0 },
     ], 
     videos: ["https://www.tiktok.com/@pikx_games/video/7689544703502535944"],
     torneos: [
@@ -471,13 +471,15 @@ function render(){
   $("hb2").href = "#tabla"; $("hb2").textContent = "Ver la tabla";
 
   /* Tabla: solo los 10 primeros */
-  const tabla = JUGADORES.map(j => ({...j, p: j.v*CONFIG.puntos.victoria + j.d*CONFIG.puntos.derrota}))
-    .sort((a,b) => b.p - a.p || b.v - a.v);
+  const conCoronas = JUGADORES.some(j => j.cf !== undefined || j.cc !== undefined);
+  const tabla = JUGADORES.map(j => ({...j, cf: j.cf ?? 0, cc: j.cc ?? 0, p: j.v*CONFIG.puntos.victoria + j.d*CONFIG.puntos.derrota}))
+    .sort((a,b) => b.p - a.p || (b.cf - b.cc) - (a.cf - a.cc) || b.cf - a.cf || b.v - a.v);
+  $("thc").hidden = !conCoronas;
   const top = tabla.slice(0, 10);
   $("weekLabel").textContent = `${G.nombre} · ${CONFIG.semana}. Se ordena por puntos.`;
-  $("pointsRule").textContent = `Se muestran los 10 primeros jugadores. Cada victoria suma ${CONFIG.puntos.victoria} puntos y cada derrota suma ${CONFIG.puntos.derrota}.`;
-  $("tbody").innerHTML = top.length ? top.map((j,i) => `<tr><td class="n pos">${i+1}</td><td>${esc(j.nombre)}</td><td>${esc(j.tag)}</td><td class="n w">${j.v}</td><td class="n l">${j.d}</td><td class="n pts">${j.p}</td></tr>`).join("")
-    : `<tr><td colspan="6" style="color:var(--mut)">Aún no hay jugadores en la tabla.</td></tr>`;
+  $("pointsRule").textContent = `Se muestran los 10 primeros jugadores. Cada victoria suma ${CONFIG.puntos.victoria} puntos y cada derrota suma ${CONFIG.puntos.derrota}.${conCoronas ? " Desempate: diferencia de coronas (a favor menos en contra)." : ""}`;
+  $("tbody").innerHTML = top.length ? top.map((j,i) => `<tr><td class="n pos">${i+1}</td><td>${esc(j.nombre)}</td><td>${esc(j.tag)}</td><td class="n w">${j.v}</td><td class="n l">${j.d}</td>${conCoronas ? `<td class="n">${j.cf}:${j.cc}</td>` : ""}<td class="n pts">${j.p}</td></tr>`).join("")
+    : `<tr><td colspan="7" style="color:var(--mut)">Aún no hay jugadores en la tabla.</td></tr>`;
 
   $("stats").innerHTML = statBoxes([
     [JUGADORES.length, "jugadores registrados"],
