@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PIKX · Comunidad</title>
 <meta name="description" content="Tabla semanal, torneos y videos de la comunidad PIKX: Clash Royale, FC Mobile, Brawl Stars y 8 Ball Pool.">
-<link rel="icon" href="PIKX_LOGO_1.jpg">
+<link rel="icon" href="PIKX LOGO.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -212,7 +212,7 @@ nav>a.on,.dd-btn.cur{color:#fff;box-shadow:inset 0 -2px var(--cy)}
 <body>
 <div class="fx" id="fx" aria-hidden="true"></div>
 <header><div class="bar">
-  <a class="brand" href="./" data-home><img src="PIKX_LOGO_1.jpg" alt="Logo PIKX">PIKX</a>
+  <a class="brand" href="./" data-home><img src="PIKX LOGO.png" alt="Logo PIKX">PIKX</a>
   <nav id="nav">
     <a href="./" id="navhome" data-home>Inicio</a>
     <div class="dd" id="dd"><button class="dd-btn" id="ddbtn" aria-haspopup="true" aria-expanded="false" aria-controls="ddmenu"><span>Juegos</span><i aria-hidden="true">▾</i></button><ul class="dd-menu" id="ddmenu"></ul></div>
@@ -378,7 +378,7 @@ const statBoxes = arr => arr.map(([n,l]) => `<div class="box"><b>${esc(n)}</b><s
 function renderHome(){
   const todos = Object.values(JUEGOS), abiertos = g => g.torneos.filter(t => t.estado !== "finalizado").length;
   document.title = "PIKX · Comunidad";
-  $("heroart").innerHTML = `<img class="logo lg" src="PIKX_LOGO_1.jpg" alt="PIKX">`;
+  $("heroart").innerHTML = `<img class="logo lg" src="PIKX LOGO.png" alt="PIKX">`;
   $("gtag").textContent = `🎮 ${todos.length} juegos competitivos`;
   $("h1").innerHTML = `Torneos y retos <span>en serio</span> en PIKX`;
   $("hp").textContent = `Comunidad de jugadores en WhatsApp con tabla semanal, torneos y videos de ${todos.map(g => g.nombre).join(", ")}.`;
