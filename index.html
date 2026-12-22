@@ -207,6 +207,10 @@ nav>a.on,.dd-btn.cur{color:#fff;box-shadow:inset 0 -2px var(--cy)}
 .art .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .ribbon,.cname,.mclose{z-index:3}
 @media(max-width:760px){.heroart{order:-1}.logo.lg{height:150px}.logo-fb.lg{font-size:100px}}
+.btn.live{background:linear-gradient(180deg,#ff6b78,#e0102a);color:#fff}
+.btn.live::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;margin-right:8px;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.btn.live::before{animation:none}}
 </style>
 </head>
 <body>
@@ -320,8 +324,9 @@ const JUEGOS = {
     ], 
     videos: ["https://www.tiktok.com/@pikx_games/video/7689544703502535944"],
     torneos: [
-      T({ nombre:"Copa PIKX semanal", imagen:"banner 1.png", fecha:"Domingo 27 dic · 8:00 p. m.", formato:"Torneo de 1 hora", c1:"#8b4dff", c2:"#2a1070", cupos:100, inscritos:21, entrada:"Participar",
+      T({ nombre:"Copa PIKX semanal", imagen:"banner 1.png", fecha:"Domingo 27 dic · 8:00 p. m.", formato:"Torneo de 1 hora", personaje:"PROXIMAMENTE", c1:"#8b4dff", c2:"#2a1070", cupos:100, inscritos:21, entrada:"Participar",
         descripcion:"El torneo semanal por coronas acumuladas. Torneo de 1 hora en vivo narrada en el canal de tiktok.",
+        premios:["1° puesto: 25 soles"],
         reglas:["Mazo libre, sin cambios entre batallas.","Cada duelo se juega en partida amistosa.","Captura o replay obligatorio para confirmar.","Tolerancia de 10 minutos por partido."] }),
       T({ nombre:"Desafío triple elixir", imagen:"banner 2.png", fecha:"Domingo 18 oct · 7:00 p. m.", formato:"Todos contra todos · mejor de 1", c1:"#ff8a3d", c2:"#8a1d12", cupos:20, inscritos:0, entrada:"$3",
         descripcion:"Partidas rápidas con elixir triple. Gana quien sume más victorias al final de la jornada.",
@@ -522,7 +527,7 @@ function detalles(i){
   <div class="mgrid"><div><small>Fecha y hora</small>${esc(t.fecha)}</div><div><small>Formato</small>${esc(t.formato)}</div><div><small>Entrada</small>${esc(t.entrada)}</div><div><small>Cupos</small>${t.inscritos} de ${t.cupos} ocupados</div></div>
   <h4>Premios</h4><ul>${t.premios.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
   <h4>Reglas</h4><ul>${t.reglas.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
-  <div class="mact"><button class="btn gold" data-ins="${i}" ${b.off?"disabled":""}>${b.txt}</button><button class="btn ghost" data-close>Cerrar</button></div></div>`;
+  <div class="mact"><button class="btn gold" data-ins="${i}" ${b.off?"disabled":""}>${b.txt}</button>${t.estado !== "finalizado" ? `<a class="btn live" href="${esc(t.envivo || CONFIG.tiktok)}" target="_blank" rel="noopener">VER EN VIVO</a>` : ""}<button class="btn ghost" data-close>Cerrar</button></div></div>`;
   modal.showModal();
 }
 document.addEventListener("click", e => {
