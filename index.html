@@ -281,11 +281,11 @@ nav>a.on,.dd-btn.cur{color:#fff;box-shadow:inset 0 -2px var(--cy)}
 <script>
 /* ===== EDITA SOLO ESTA PARTE ===== */
 const CONFIG = {
-  whatsapp: "https://whatsapp.com/channel/TU_ENLACE_AQUI",
-  contacto: "",  // número del admin con código de país, sin + ni espacios (ej. 51999999999). Si lo dejas vacío, "Inscribirme" abre el canal.
-  semana: "Semana del 12 al 18 de octubre de 2026",
+  whatsapp: "wa.me/+51966400856",
+  contacto: "wa.me/+51966400856",  // número del admin con código de país, sin + ni espacios (ej. 51999999999). Si lo dejas vacío, "Inscribirme" abre el canal.
+  semana: "Semana del 21 al 27 de octubre de 2026",
   puntos: { victoria: 3, derrota: 0 },   // puntos por resultado
-  tiktok: "https://www.tiktok.com/@tu_usuario"  // tu perfil de TikTok
+  tiktok: "https://www.tiktok.com/@pikx_games"  // tu perfil de TikTok
 };
 
 /* Jugadores de ejemplo (la tabla muestra solo los 10 primeros). Reemplázalos por los reales: { nombre, tag, v: victorias, d: derrotas } */
@@ -304,7 +304,11 @@ const T = o => ({ estado:"abierto", cupos:16, inscritos:8, entrada:"$5", descrip
 const JUEGOS = {
   cr: { nombre:"Clash Royale", icono:"cr logo.jpg", logo:"cr logo.jpg", desc:"Copas por llaves y desafíos de elixir.",
     tema:{ g1:"#0b2166", g2:"#14307f", g3:"#2a1272", ga:"#ff3fd440", gb:"#00bfff44", gold:"#ffc83d" },
-    jugadores: demo("CR", 12), videos: [],
+    jugadores: [
+    { nombre:"Pedro", tag:"#ABC123", v:9, d:2 },
+    { nombre:"Luis",  tag:"#XYZ789", v:8, d:3 }
+    ], 
+    videos: ["https://www.tiktok.com/@pikx_games/video/7689544703502535944"],
     torneos: [
       T({ nombre:"Copa PIKX semanal", imagen:"img/cr-copa-semanal.jpg", fecha:"Sábado 17 oct · 8:00 p. m.", formato:"Eliminación directa · mejor de 3", emoji:"🧙‍♂️", personaje:"Mago", c1:"#8b4dff", c2:"#2a1070", inscritos:11,
         descripcion:"El torneo principal de la semana. Llaves de 16 jugadores y final en vivo narrada en el canal.",
